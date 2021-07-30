@@ -1,3 +1,39 @@
+
+- [Hyperbox](#hyperbox)
+  * [📌&nbsp;&nbsp;Introduction](#---nbsp--nbsp-introduction)
+    + [Why PyTorch Lightning?](#why-pytorch-lightning-)
+    + [Why Hydra?](#why-hydra-)
+  * [Main Ideas Of This Template](#main-ideas-of-this-template)
+  * [Project Structure](#project-structure)
+  * [🚀&nbsp;&nbsp;Quickstart](#---nbsp--nbsp-quickstart)
+    + [⚡&nbsp;&nbsp;Your Superpowers](#--nbsp--nbsp-your-superpowers)
+  * [🐳&nbsp;&nbsp;Docker](#---nbsp--nbsp-docker)
+  * [❤️&nbsp;&nbsp;Contributions](#---nbsp--nbsp-contributions)
+  * [ℹ️&nbsp;&nbsp;Guide](#---nbsp--nbsp-guide)
+    + [How To Get Started](#how-to-get-started)
+    + [How it works](#how-it-works)
+    + [Main Project Configuration](#main-project-configuration)
+    + [Experiment Configuration](#experiment-configuration)
+    + [Workflow](#workflow)
+    + [Logs](#logs)
+    + [Experiment Tracking](#experiment-tracking)
+    + [Hyperparameter Search](#hyperparameter-search)
+    + [Inference](#inference)
+    + [Tests](#tests)
+    + [Callbacks](#callbacks)
+    + [Multi-GPU Training](#multi-gpu-training)
+    + [Extra Features](#extra-features)
+    + [Limitations](#limitations)
+  * [Best Practices](#best-practices)
+  * [Tricks](#tricks)
+  * [Other Repositories](#other-repositories)
+- [Your Project Name](#your-project-name)
+  * [Description](#description)
+  * [How to run](#how-to-run)
+- [Thanks](#thanks)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 <div align="center">
 
 # Hyperbox
