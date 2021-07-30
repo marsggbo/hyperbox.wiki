@@ -10,7 +10,7 @@
 <a href="https://black.readthedocs.io/en/stable/"><img alt="Code style: black" src="https://img.shields.io/badge/code%20style-black-black.svg?style=for-the-badge&labelColor=gray"></a>
 <!-- <a href="https://hub.docker.com/r/ashlev/lightning-hydra"><img alt="Docker" src="https://img.shields.io/badge/docker-257bd6?style=for-the-badge&logo=docker&logoColor=white"></a> -->
 
-A clean and scalable frameworkto kickstart your AutoML project 🚀⚡🔥<br>
+A clean and scalable framework to kickstart your AutoML project 🚀⚡🔥<br>
 
 *Currently uses 1.1 version of Hydra.<br>Suggestions are always welcome!*
 
