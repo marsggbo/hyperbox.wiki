@@ -1,6 +1,6 @@
 <div align="center">
 
-# HotPot
+# Hyperbox
 
 
 <a href="https://pytorch.org/get-started/locally/"><img alt="Python" src="https://img.shields.io/badge/-Python 3.7--3.9-blue?style=for-the-badge&logo=python&logoColor=white"></a>
@@ -10,10 +10,10 @@
 <a href="https://black.readthedocs.io/en/stable/"><img alt="Code style: black" src="https://img.shields.io/badge/code%20style-black-black.svg?style=for-the-badge&labelColor=gray"></a>
 <!-- <a href="https://hub.docker.com/r/ashlev/lightning-hydra"><img alt="Docker" src="https://img.shields.io/badge/docker-257bd6?style=for-the-badge&logo=docker&logoColor=white"></a> -->
 
-A clean and scalable template to kickstart your deep learning project 🚀⚡🔥<br>
-Click on [<kbd>Use this template</kbd>](https://github.com/ashleve/lightning-hydra-template/generate) to initialize new repository.
+A clean and scalable frameworkto kickstart your AutoML project 🚀⚡🔥<br>
 
-*Currently uses dev version of Hydra.<br>Suggestions are always welcome!*
+*Currently uses 1.1 version of Hydra.<br>Suggestions are always welcome!*
+
 
 </div>
 <br><br>
@@ -1237,3 +1237,8 @@ python run.py trainer.max_epochs=20 datamodule.batch_size=64
 ```
 
 <br>
+
+# Thanks
+
+
+[![](https://shields.io/badge/-Lightning--Hydra--Template-017F2F?style=flat&logo=github&labelColor=303030)](https://github.com/ashleve/lightning-hydra-template)
