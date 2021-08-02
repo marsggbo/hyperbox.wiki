@@ -35,3 +35,15 @@ logs/runs/2021-07-21/22-52-36
 ```
 python run.py --config-path=logs/runs/2021-07-21/22-52-36/.hydra datamodule.batch_size=128
 ```
+
+## 2. 如果要传入的参数中含有`=`该怎么办？
+
+> 参考: https://github.com/facebookresearch/hydra/issues/938
+
+`Hyperbox`框架支持命令行修改参数配置，命令是 `arg=value`,其中`arg`就是某一个具体的变量名，例如 `datamodule.batch_size`,`value`就是具体的值。 可以看到是通过使用等于符号，即`=`完成赋值操作的，但是有的时候我们的`value`里可能也会含有`=`，这个时候该怎么办呢？方法很简单，我们用一个例子来演示：
+
+假设我们想基于之前的一个checkpoint重新跑一遍代码，路径是`./logs/run/20210606/checkpoints/epoch=66/acc=66.66.ckpt`,命令如下：
+
+```
+python run.py "trainer.resume_from_checkpoint='./logs/run/20210606/checkpoints/epoch=66/acc=66.66.ckpt'"
+```
