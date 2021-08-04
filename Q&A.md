@@ -47,3 +47,7 @@ python run.py --config-path=logs/runs/2021-07-21/22-52-36/.hydra datamodule.batc
 ```
 python run.py "trainer.resume_from_checkpoint='./logs/run/20210606/checkpoints/epoch=66/acc=66.66.ckpt'"
 ```
+
+## 3. `trainer.resume_from_checkpoint`和`model.load_from_checkpoint`有什么区别？
+
+`model.load_from_checkpoint`只会load模型权重， `trainer.resume_from_checkpoint`会resume上一次实验的所有配置，包括模型权重，优化器状态，scheduler状态等
