@@ -111,3 +111,31 @@ python run.py "trainer.resume_from_checkpoint='./logs/run/20210606/checkpoints/e
 > 参考:
 > - https://pytorch-lightning.readthedocs.io/en/latest/extensions/logging.html#logging-from-a-lightningmodule
 > - https://github.com/PyTorchLightning/pytorch-lightning/discussions/8806#discussioncomment-1149287
+
+## 5. 嵌套override配置
+
+假如`example_darts.yaml`原本设置如下：
+
+```yaml
+defaults:
+  - override /model: random_model.yaml
+```
+ 可以看到我们通过 `- override /`命令将`model`设置成了`random_model.yaml`文件中指定的配置。在Hyperbox中，`model`包含了多个模块，如`network_cfg`,`mutator_cfg`等，他们都可以由一个yaml文件来指定。
+
+如果我们想在`example_darts.yaml`中修改`model.network_cfg`，方式如下：
+```yaml
+defaults:
+  - override /model: random_model.yaml
+  - override /model/network_cfg: resnet.yaml
+```
+
+所以可以看出`/`是用来指定`yaml`文件的,如果我们只是想修改某一个属性的值，比如network最后的类别数量，方式如下
+```yaml
+defaults:
+  - override /model: random_model.yaml
+  - override /model/network_cfg: resnet.yaml
+model:
+  network_cfg:
+    num_classes: 10
+```
+
