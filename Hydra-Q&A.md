@@ -42,3 +42,115 @@ your_app
   |_ model2.py
 ...
 ```
+
+# 2. `hyperbox.run`的原理
+
+## 2.1 `hyperbox.run`的原理
+
+`hyperbox`本身实现了一个`run.py`文件，核心代码如下：
+
+```python
+import hydra
+...
+
+@hydra.main(config_path="configs/", config_name="config.yaml")
+def main(config: DictConfig):
+
+    # Imports should be nested inside @hydra.main to optimize tab completion
+    # Read more here: https://github.com/facebookresearch/hydra/issues/934
+    from hyperbox.train import train
+    from hyperbox.utils import utils
+
+    return train(config)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+## 2.2 如何使用 `hyperbox.run`
+
+你可以直接通过以下方式运行你的代码
+
+```
+python -m hyperbox.run hydra.searchpath=[:file///path/to/your/configs] experiment=your_exp.yaml model=model1 data=data2
+```
+
+这样一来你的代码就可以和hyperbox彻底解耦了
+
+## 2.3 如何自定义`run.py`
+
+如果你想自定义`run.py`,假设你的新项目文件夹名字是`new_app`。
+
+> 注意这个文件夹一定要是可import的，所以你需要在你的项目下设置`setup.py`文件，并通过`python setup.py develop`命令将你的项目安装成一个可导入的包。
+
+假设新项目框架如下
+```yaml
+new_app
+|_ run.py
+|_ setup.py
+|_ __init__.py
+|_ configs
+  |_ model
+    |_ model3.yaml
+|_ models
+  |_ model3.py
+```
+
+`run.py`你唯一需要修改的地方就是把`@hydra.main`的路径改成`hyperbox`的路径，有几种方式
+
+- 路径 `:file//`
+
+```
+# run.py
+
+@hydra.main(config_path="/path/to/hyperbox/configs/", config_name="config.yaml")
+def main(config: DictConfig):
+    ...
+```
+
+运行的时候参考命令如下
+```
+cd new_app
+python run.py hydra.searchpath=[:file///path/to/new_app/configs] experiment=...
+```
+
+
+- 模块 `:pkg//`
+
+注意该方法还是以`hyperbox`的默认config作为`main`,所以需要在`run.py`里把`config_path`修改成绝对路径，但是这种方式不太优雅，因为你换个环境后就又得修改，所以另一种方式如下。
+
+1. 首先你需要在你的`new_app/configs`路径下新建和`hyperbox.configs`一样的目录，即使是空的也需要创建，另外`config.yaml`文件你直接拷贝过来就可以了。
+```
+new_app
+|_ run.py
+|_ configs
+  |_ callbacks
+  |_ datamodule
+  |_ experiment
+  |_ hparams_search
+  |_ hydra
+  |_ logger
+  |_ model
+  |_ trainer
+  |_ config.yaml
+```
+
+2. 路径配置
+
+`run.py` 里的配置文件路径可以保持不变，因为`hydra`会自动补全这个相对路径， 即
+
+```python
+@hydra.main(config_path="configs/", config_name="config.yaml")
+def main(config: DictConfig):
+    ...
+```
+
+3. 运行方法
+
+```python
+cd new_app
+python run.py hydra.searchpath=[:pkg//hyperbox.configs]
+```
+
+此时`main`路径就变成了你的新项目了，优先级最高，而`hyperbox`次之，但是需要注意的是，你的配置项必须要兼容 `hyperbox`的配置
