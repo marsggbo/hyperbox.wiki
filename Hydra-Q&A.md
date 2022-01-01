@@ -99,7 +99,7 @@ new_app
 
 `run.py`你唯一需要修改的地方就是把`@hydra.main`的路径改成`hyperbox`的路径，有几种方式
 
-- 路径 `:file//`
+- 方法1：路径 `:file//`
 
 ```
 # run.py
@@ -116,7 +116,11 @@ python run.py hydra.searchpath=[:file///path/to/new_app/configs] experiment=...
 ```
 
 
-- 模块 `:pkg//`
+- 方法2 
+
+直接把hyperbox的configs整个目录拷贝到你自己的新项目里
+
+- 方法3 模块 `:pkg//` （貌似不行）
 
 注意该方法还是以`hyperbox`的默认config作为`main`,所以需要在`run.py`里把`config_path`修改成绝对路径，但是这种方式不太优雅，因为你换个环境后就又得修改，所以另一种方式如下。
 
