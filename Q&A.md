@@ -35,6 +35,7 @@ logs/runs/2021-07-21/22-52-36
 ```
 python run.py --config-path=logs/runs/2021-07-21/22-52-36/.hydra datamodule.batch_size=128
 ```
+注意带`--`的参数一定要放在前面，因为它们是`hydra`库自带的参数，在解析参数时需要优先解析这些参数。
 
 ## 2. 如果要传入的参数中含有`=`该怎么办？
 
