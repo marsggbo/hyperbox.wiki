@@ -1,3 +1,12 @@
+
+
+
+<details>
+<summary><b>   yaml文件多路径设置</b></summary>
+ 
+
+
+
 # 1. yaml文件多路径设置
 
 hydra支持多路径的参数文件 (yaml) 设置，这个路径其实就类似于`PYTHONPATH`，不同路径是会有先后顺序的。
@@ -42,6 +51,16 @@ your_app
   |_ model2.py
 ...
 ```
+
+</details>
+
+
+
+<details>
+<summary><b> `hyperbox.run`的原理 </b></summary>
+ 
+
+
 
 # 2. `hyperbox.run`的原理
 
@@ -158,3 +177,6 @@ python run.py hydra.searchpath=[:pkg//hyperbox.configs]
 ```
 
 此时`main`路径就变成了你的新项目了，优先级最高，而`hyperbox`次之，但是需要注意的是，你的配置项必须要兼容 `hyperbox`的配置
+
+
+</details>
