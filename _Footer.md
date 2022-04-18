@@ -3,7 +3,7 @@
 running a random search
 
 ```
-python -m hyperbox.run experiment=example_random_nas
+python -m hyperbox.run experiment=example_random_nas trainer.fast_dev_run=True
 ```
 
 
