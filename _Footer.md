@@ -1,10 +1,3 @@
-# Quick Start
-
-running a random search
-
-```
-python -m hyperbox.run experiment=example_random_nas trainer.fast_dev_run=True
-```
 
 
 <footer style="color:white;;background-color:rgb(24,24,24);padding:10px;border-radius:10px;">
