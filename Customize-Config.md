@@ -26,7 +26,14 @@
 
 hydra支持多路径的参数文件 (yaml) 设置，这个路径其实就类似于`PYTHONPATH`，不同路径是会有先后顺序的。
 
-我们先看下面的例子：
+我们执行如下命令
+
+```
+python -m hyperbox.run --info searchpath
+```
+
+后可以得到下面的输出结果
+
 ```
 | Provider                         | Search path                                               |
 ------------------------------------------------------------------------------------------------
@@ -38,7 +45,7 @@ hydra支持多路径的参数文件 (yaml) 设置，这个路径其实就类似�
 ------------------------------------------------------------------------------------------------
 ```
 - 可以看到最优先的是`hydra`自身的`pkg://hydra.conf`模块，可以看到前面有`pkg://`标识，这个表示`hydra.conf`是以 python 模块的形式读取的，实现方式官方有给[示例](https://github.com/facebookresearch/hydra/blob/22b8bcbcfa14193eeaa5a09f0a370c0578b96184/examples/advanced/config_search_path/my_app.py#L7)。
-- 第二的是`main`，其实就是`@hydra.main(config_path='/home/username/hyperbox/hyperbox/configs', , config_name=1config.yaml1)`
+- 第二的是`main`，其实就是`@hydra.main(config_path='/home/username/hyperbox/hyperbox/configs', , config_name=config.yaml)`
 假设运行`@hydra.main`的文件名是`run.py`，那么`config_path`一般来说就是要设置成相对于`run.py`的配置文件的路径，当然你也可以设置成绝对路径
 - 排在第四的是`hydra.searchpath`，你可以在命令后面手动设置这个参数来增加新的配置文件路径.
 
