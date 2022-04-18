@@ -1,3 +1,7 @@
+
+<details>
+<summary><b> 如何基于之前的实验配置重新跑一组实验？  </b></summary>
+ 
 ## 1. 如何基于之前的实验配置重新跑一组实验？
 
 > 太长不看可以直接跳到 1.3 节
@@ -36,6 +40,13 @@ logs/runs/2021-07-21/22-52-36
 python run.py --config-path=logs/runs/2021-07-21/22-52-36/.hydra datamodule.batch_size=128
 ```
 注意带`--`的参数一定要放在前面，因为它们是`hydra`库自带的参数，在解析参数时需要优先解析这些参数。
+</details>
+
+
+<details>
+<summary><b> 如果要传入的参数中含有`=`该怎么办？ </b></summary>
+ 
+
 
 ## 2. 如果要传入的参数中含有`=`该怎么办？
 
@@ -49,9 +60,22 @@ python run.py --config-path=logs/runs/2021-07-21/22-52-36/.hydra datamodule.batc
 python run.py "trainer.resume_from_checkpoint='./logs/run/20210606/checkpoints/epoch=66/acc=66.66.ckpt'"
 ```
 
+</details>
+
+<details>
+<summary><b> `trainer.resume_from_checkpoint`和`model.load_from_checkpoint`有什么区别？ </b></summary>
+ 
+
 ## 3. `trainer.resume_from_checkpoint`和`model.load_from_checkpoint`有什么区别？
 
 `model.load_from_checkpoint`只会load模型权重， `trainer.resume_from_checkpoint`会resume上一次实验的所有配置，包括模型权重，优化器状态，scheduler状态等
+
+
+</details>
+
+<details>
+<summary><b> 如何基于之前的实验配置重新跑一组实验？ </b></summary>
+ 
 
 ## 4. 如何基于之前的实验配置重新跑一组实验？
 
@@ -91,6 +115,11 @@ logs/runs/2021-07-21/22-52-36
 python run.py --config-path=logs/runs/2021-07-21/22-52-36/.hydra datamodule.batch_size=128
 ```
 
+</details>
+<details>
+<summary><b> 如果要传入的参数中含有`=`该怎么办？ </b></summary>
+ 
+
 ## 5. 如果要传入的参数中含有`=`该怎么办？
 
 > 参考: https://github.com/facebookresearch/hydra/issues/938
@@ -103,15 +132,31 @@ python run.py --config-path=logs/runs/2021-07-21/22-52-36/.hydra datamodule.batc
 python run.py "trainer.resume_from_checkpoint='./logs/run/20210606/checkpoints/epoch=66/acc=66.66.ckpt'"
 ```
 
+</details>
+<details>
+<summary><b> `trainer.resume_from_checkpoint`和`model.load_from_checkpoint`有什么区别？ </b></summary>
+ 
+
 ## 6. `trainer.resume_from_checkpoint`和`model.load_from_checkpoint`有什么区别？
 
 `model.load_from_checkpoint`只会load模型权重， `trainer.resume_from_checkpoint`会resume上一次实验的所有配置，包括模型权重，优化器状态，scheduler状态等
+
+</details>
+<details>
+<summary><b> `LightningModule.log`中的`on_step`,`on_epoch`和`sync_dist`区别是什么？ </b></summary>
+ 
 
 ## 7. `LightningModule.log`中的`on_step`,`on_epoch`和`sync_dist`区别是什么？
 
 > 参考:
 > - https://pytorch-lightning.readthedocs.io/en/latest/extensions/logging.html#logging-from-a-lightningmodule
 > - https://github.com/PyTorchLightning/pytorch-lightning/discussions/8806#discussioncomment-1149287
+
+</details>
+
+<details>
+<summary><b>  嵌套override配置 </b></summary>
+ 
 
 ## 8. 嵌套override配置
 
@@ -140,3 +185,4 @@ model:
     num_classes: 10
 ```
 
+</details>
