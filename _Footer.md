@@ -1,3 +1,11 @@
+# Quick Start
+
+running a random search
+
+```
+python -m hyperbox.run experiment=example_random_nas
+```
+
 
 <footer style="color:white;;background-color:rgb(24,24,24);padding:10px;border-radius:10px;">
 <h3 style="text-align:center;color:tomato;font-size:16px;" id="autoid-2-0-0">
