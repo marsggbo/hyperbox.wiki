@@ -34,12 +34,25 @@ logs/runs/2021-07-21/22-52-36
 
 ### 1.3 重新读取配置
 
-方法很简单，你只需要修改`--config-path`即可，示例命令如下（你可以在后面继续添加新的需要override的参数）
+方法很简单，你只需要修改`--config-path`即可，假设你之前跑的实验数据存储路径是`./logs/runs/2021-07-21/22-52-36/.hydra`，那么要重复跑这个实验的命令如下（当然你也可以在后面继续添加新的需要override的参数）
 
 ```
 python run.py --config-path=logs/runs/2021-07-21/22-52-36/.hydra datamodule.batch_size=128
 ```
 注意带`--`的参数一定要放在前面，因为它们是`hydra`库自带的参数，在解析参数时需要优先解析这些参数。
+
+另外需要注意的是上述方法hydra只会默认读取`logs/runs/2021-07-21/22-52-36/.hydra`路径下的`config.yaml`文件，而`overrides.yaml`和`hydra.yaml`文件是不会读取的：
+- 1. 一是因为`overrides.yaml`文件内的内容其实已经保存在`config.yaml`里了，所以没必要再读取了
+- 2. 需要注意的问题是`hydra.yaml`文件里的设置会被忽略掉，所以如果你之前实验设置了`hydra`相关的参数，假如你之前设置了实验数据存储路径,`hydra.yaml`部分相应设置会保存如下
+
+```yaml
+#hydra.yaml
+hydra:
+    run:
+        dir: logs/runs/${hydra.job.name}/${now:%Y-%m-%d_%H-%M-%S}
+```
+但是实际在跑的时候存储路径会变成hydra的默认路径`outputs/%Y-%m-%d/%H-%M-%S`，如果你想还是按照你指定的存储路径，你需要手动把上面那部分代码拷贝到`config.yaml`文件里。
+
 </details>
 
 
@@ -73,49 +86,7 @@ python run.py "trainer.resume_from_checkpoint='./logs/run/20210606/checkpoints/e
 
 </details>
 
-<details>
-<summary><b> 如何基于之前的实验配置重新跑一组实验？ </b></summary>
- 
 
-## 4. 如何基于之前的实验配置重新跑一组实验？
-
-> 太长不看可以直接跳到 4.3 节
-
-### 4.1 Hyperbox读取实验配置的逻辑
-
-整个框架的入口是`run.py`,实验参数配置都是通过`@hydra.main`函数读取的，如下面代码所示，其中`config_path`指的是yaml文件的相对路径，注意你需要输入的是**相对路径**，`config_name`则是文件名。下面的代码的意思就是会自动读取`configs/config.yaml`得到参数设置。
-
-```python
-#run.py
-@hydra.main(config_path="configs/", config_name="config.yaml")
-def main(config: DictConfig):
-    ....
-```
-
-### 4.2 日志信息
-
-每次跑一组实验后，默认情况下会在 `logs/runs`路径下生成对应的实验日志信息，比如是`logs/runs/2021-07-21/22-52-36`,这个文件夹的结构如下：
-
-
-```
-logs/runs/2021-07-21/22-52-36
-|_.hdyra
-  |_config.yaml
-  |_hydra.yaml
-  |_overrides.yaml
-```
-
-`overrides.yaml`记录了之前实验从命令行输入的命令，`config.yaml`包含了之前实验的所有配置信息，当然也包含了`overrides.yaml`，所以你需要重新读取`config.yaml`即可。
-
-### 4.3 重新读取配置
-
-方法很简单，你只需要修改`--config-path`即可，示例命令如下（你可以在后面继续添加新的需要override的参数）
-
-```
-python run.py --config-path=logs/runs/2021-07-21/22-52-36/.hydra datamodule.batch_size=128
-```
-
-</details>
 <details>
 <summary><b> 如果要传入的参数中含有`=`该怎么办？ </b></summary>
  
